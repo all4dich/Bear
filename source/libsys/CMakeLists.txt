@@ -18,6 +18,10 @@ target_link_libraries(sys_a PUBLIC
         fmt::fmt
         spdlog::spdlog)
 
+if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_link_libraries(sys_a PUBLIC stdc++fs)
+endif ()
+
 if (ENABLE_UNIT_TESTS)
     add_executable(sys_unit_test
             test/EnvironmentTest.cc
